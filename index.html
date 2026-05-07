@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reversi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/index-style.css">
+    <script type="module" src="./scripts/main.js" defer></script>
+    <link rel="icon" type="image/png" href="fuvicon.ico">
+</head>
+<body class="welcome-screen">
+    <div class="main-container">
+        <header>
+            <h1 class="logo">REVERSI</h1>
+            <p class="tagline">Every move can flip the game!</p>
+        </header>
+
+        <main class="login-page-container">
+
+            <section id="login-side">
+                <h2>Welcome Back!</h2>
+                <form id="login-form">
+                    <div>
+                        <label for="log-name">Name:</label>
+                        <input type="text" id="log-name" name="name" required>
+                    </div>
+
+                    <div>
+                        <label for="log-pass">Password:</label>
+                        <input type="password" id="log-pass" name="password" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">SIGN IN</button>
+                    <p id="login-error" class="error-message"></p>
+                </form>
+                <p class="toggle-text">New here? <a href="#" id="show-signup">Create an account</a></p>
+            </section>
+            
+            <section id="signup-side" style="display: none;">
+                <p>Create your Account</p>
+                
+                <form id="signup-form">
+                    <div>
+                        <label for="sig-name">Name:</label>
+                        <input type="text" id="sig-name" name="name" required>
+                    </div>
+                    
+                    <div>
+                        <label for="sig-email">Email:</label>
+                        <input type="email" id="sig-email" name="email" required>
+                    </div>
+
+                    <div>
+                        <label for="sig-pass">Password:</label>
+                        <input type="password" id="sig-pass" name="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">SIGN UP</button>
+                </form>
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>
