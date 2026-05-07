@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High Scores</title>
+    <link rel="stylesheet" href="../styles/scores-style.css">
+    <script type="module" src="../scripts/scores.js"></script>
+    <link rel="icon" type="image/png" href="../fuvicon.ico">
+
+</head>
+<body class="scores-page">
+
+    <div class="scores-container">
+        <h1>High Scores</h1>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>rank</th>
+                        <th>Player Name</th>
+                        <th>Score</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="scores-table-body">
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="scores-nav">
+            <button id="clear-scores-btn" class="secondary-btn">Clear All</button>
+            <button id="back-btn" class="primary-btn">Back</button>
+        </nav>
+    </div>
+
+</body>
+</html>

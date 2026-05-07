@@ -1,0 +1,84 @@
+body.welcome-screen {
+    height: 100vh;
+    background: linear-gradient(135deg, #091a0f 0%, #1a472a 100%);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+}
+
+body.welcome-screen::before {
+    content: "";
+    position: absolute;
+    top: -5%; 
+    left: -5%; 
+    right: -5%; 
+    bottom: -5%;
+
+    background: linear-gradient(135deg, rgba(9, 26, 15, 0.8) 0%, rgba(26, 71, 42, 0.7) 100%), 
+                url('../assets/background.png');
+    
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    backface-visibility: hidden;
+    animation: slowZoom 20s infinite alternate ease-in-out;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+html {
+    overflow: hidden;
+}
+
+.main-container {
+    text-align: center;
+    width: 100%; max-width: 400px;
+}
+
+.logo {
+    font-family: 'Yellowtail', cursive;
+    font-size: 5rem;
+    color: #4CAF50;
+    margin-bottom: 0;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.tagline { margin-bottom: 2rem; color: rgba(255,255,255,0.7); }
+
+.login-page-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+label { display: block; text-align: left; margin-bottom: 5px; font-size: 0.9rem; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: white;
+    max-width: 300px;
+}
+
+.btn-primary {
+    width: 100%;
+    background: #4CAF50;
+    border-radius: 25px; 
+    font-weight: bold;
+    border: none;
+    margin-top: 10px;
+}
+
+.toggle-text a { color: #4CAF50; text-decoration: none; }

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reversi - Game Board</title>
+    <link rel="stylesheet" href="../styles/game-layout.css">
+    <link rel="stylesheet" href="../styles/shared-modals.css">
+    <script type="module" src="../scripts/game.js"></script>
+    <link rel="icon" type="image/png" href="../fuvicon.ico">
+</head>
+
+<body class="game-page">
+
+    <div class="game-container">
+        <header class="game-header">
+            <div class="player-info black">
+                <span class="dot"></span>
+                <span class="name"><span id="player-name-display">Guest</span>:</span>
+                <span id="black-score" class="score-num">2</span>
+            </div>
+
+            <div id="status-message">Black's Turn</div>
+
+            <div class="player-info white">
+                <span id="white-score" class="score-num">2</span>
+                <span class="name">:Computer</span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="timer-container">
+                <span class="timer-icon">⏱️</span>
+                <span id="game-timer">00:00</span>
+            </div>
+        </header>
+
+        <main id="game-board" class="board"></main>
+
+        <footer class="game-footer">
+            <div class="game-controls">
+                <button id="restart-btn" class="control-btn">Restart Game</button>
+                <button id="pause-btn" class="control-btn">Pause</button>
+                <button id="open-rules" class="control-btn">How to play?</button>
+                <a href="../index.html" class="control-btn exit-btn">Home</a>
+            </div>
+        </footer>
+    </div>
+
+    <div id="level-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Ready to Play?</h2>
+            <p>Choose your level:</p>
+
+            <div class="modal-buttons">
+                <button class="level-btn" data-level="easy">Easy</button>
+                <button class="level-btn" data-level="medium">Medium</button>
+                <button class="level-btn" data-level="hard">Hard</button>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div id="rules-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content rules-container">
+
+            <button class="close-modal-x" id="close-rules-x">&times;</button>
+            
+            <h2>רברסי - כל מהלך יכול להפוך את המשחק</h2>
+            
+            <div class="rules-text" dir="rtl">
+                <section class="rules-section">
+                    <p>המטרה היא פשוטה אך מאתגרת: למלא את הלוח כך שבסיום המשחק, רוב הדיסקיות יהיו בצבע שלכם. המשחק דורש חשיבה אסטרטגית ותכנון קדימה</p>
+                </section>
+    
+                <section class="rules-section">
+                    <h3>מהלך המשחק</h3>
+                    <ul>
+                        <li><strong>פתיחה:</strong> השחקן השחור תמיד פותח את המשחק.</li>
+                        <li><strong>כליאה ומסימה:</strong> עליכם "לכלוא" דיסקיות של היריב בין שתי דיסקיות שלכם (בטור, בשורה או
+                            באלכסון).</li>
+                        <li><strong>המהפך:</strong> כל הדיסקיות של היריב שנלכדו ברצף הופכות מיד לצבע שלכם!</li>
+                        <li><strong>סיום המשחק:</strong> המשחק מסתיים כאשר הלוח מלא לחלוטין או כאשר לאף שחקן אין מהלך חוקי לבצע.</li>
+                    </ul>
+                </section>
+    
+                <section class="rules-section levels-info">
+                    <h3>רמות הקושי שלנו</h3>
+                    <ul>
+                        <li><strong>קל:</strong> המחשב משחק בצורה אקראית לגמרי. הוא פשוט יגריל מיקום חוקי ויניח בו דיסקית. מושלם ללימוד בסיסי!</li>
+                        <li><strong>בינוני:</strong> המחשב מתחיל לחשוב! הוא יחפש את המהלך שיאפשר לו להפוך את כמות הדיסקיות הגדולה ביותר בתור הנוכחי.</li>
+                        <li><strong>קשה:</strong> זהירות! כאן המחשב משתמש באסטרטגיה מתקדמת. הוא ינסה להשתלט על הפינות של הלוח ולמנוע מכם לבצע מהלכים אסטרטגיים.</li>
+                    </ul>
+                </section>
+                <p>בהצלחה!</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="message-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 id="modal-title">Attention</h2>
+            <p id="modal-text"></p>
+            <div id="modal-actions" class="modal-buttons">
+                <button id="play-again-btn" class="btn-primary" style="display: none;">Play Again</button>
+                <button id="go-to-scores-btn" class="btn-secondary" style="display: none;">High Scores</button>
+                <button id="back-home-btn" style="display: none;">Back Home</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
