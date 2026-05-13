@@ -1,5 +1,5 @@
 /**
- * Registers a new user, saves to localStorage and redirects to the game.
+ * Registers a new user, saves to localStorage and redirects to the play.
  * @param {Event} event
  */
 const handleSignUp = (event) => {
@@ -16,7 +16,8 @@ const handleSignUp = (event) => {
     };
 
     localStorage.setItem('user', JSON.stringify(newUser));
-    window.location.href = `pages/game.html?user=${encodeURIComponent(name)}`;
+    localStorage.setItem('active_user', name); 
+    window.location.href = 'pages/play.html';
 };
 
 const signupForm = document.querySelector('#signup-form');
@@ -46,7 +47,8 @@ const handleLogin = (event) => {
     }
 
     if (savedUser.name === nameInput && savedUser.password === passwordInput) {
-        window.location.href = `pages/game.html?user=${encodeURIComponent(savedUser.name)}`;
+        localStorage.setItem('active_user', savedUser.name);
+        window.location.href = 'pages/play.html';
     } 
     else {
         if (errorElement) errorElement.textContent = "Invalid name or password.";

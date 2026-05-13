@@ -1,14 +1,14 @@
 /**
  * Saves the player's win and time to local storage.
  */
-window.saveWinToScores = (playerName, finalScore, gameTime) => {
+window.saveWinToScores = (playerName, finalScore, playTime) => {
     const rawData = localStorage.getItem('reversi_scores');
     let scores = rawData ? JSON.parse(rawData) : [];
 
     const newEntry = {
         name: playerName,
         score: finalScore,
-        time: gameTime
+        time: playTime
     };
     scores.push(newEntry);
 
@@ -19,17 +19,25 @@ window.saveWinToScores = (playerName, finalScore, gameTime) => {
         return a.time.localeCompare(b.time);
     });
 
-    const topTen = scores.slice(0, 10);
+    const topTen = scores.slice(0, 8);
     localStorage.setItem('reversi_scores', JSON.stringify(topTen));
 };
 
 
 /**
- * Extracts the player name from the URL query parameters.
+ * Extracts the play level from the URL query parameters.
  */
-export const getPlayerNameFromURL = () => {
+export const getLevelFromURL = () => {
     const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get('user') || "Player";
+    return urlParams.get('level') || "easy";
+};
+
+
+/**
+ * Gets the player name from LocalStorage (saved during login).
+ */
+export const getPlayerNameFromStorage = () => {
+    return localStorage.getItem('active_user') || "Player";
 };
 
 

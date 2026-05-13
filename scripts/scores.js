@@ -3,9 +3,7 @@
  */
 const getTopScores = () => {
     const rawData = localStorage.getItem('reversi_scores');
-    const scores = rawData ? JSON.parse(rawData) : [];
-    
-    return scores.sort((a, b) => b.score - a.score);
+    return rawData ? JSON.parse(rawData) : [];
 };
 
 

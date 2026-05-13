@@ -1,0 +1,208 @@
+/* body.turn-black { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="12" fill="black" stroke="white" stroke-width="2"/></svg>'), auto; } */
+/* body.turn-white { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="12" fill="white" stroke="black" stroke-width="2"/></svg>'), auto; } */
+body.play-page.turn-black:not(.modal-open) { 
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="10" fill="black" stroke="white" stroke-width="2"/></svg>') 16 16, auto; 
+}
+body.play-page.turn-white:not(.modal-open) { 
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="10" fill="white" stroke="black" stroke-width="2"/></svg>') 16 16, auto; 
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body.play-page {
+    height: 100vh;
+    background: radial-gradient(circle, #1a472a 0%, #091a0f 100%);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    overflow: hidden;
+}
+
+/* body.play-page::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url('../assets/background2.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(3.5px) brightness(0.8); 
+    z-index: -1; 
+} */
+
+.play-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+}
+
+.play-header {
+    display: grid; 
+    grid-template-columns: 1fr auto 1fr; 
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    position: relative;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dot {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.black .dot { background: #000; border: 1px solid white; }
+.white .dot { background: #fff; }
+
+.score-num {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+#status-message {
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* לוח המשחק - מרכז */
+#play-board {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    width: min(75vh, 100%); 
+    height: min(75vh, 100%);
+    margin: auto;
+    background: #2e7d32;
+    border: 8px solid #1b5e20;
+    border-radius: 8px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    transform: translateY(-3px);
+}
+
+/* משבצת ודיסקית */
+.square {
+    width: 12.5%; height: 12.5%;
+    border: 1px solid rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+}
+
+.disc {
+    width: 85%; height: 85%;
+    border-radius: 50%;
+    transition: transform 0.4s ease;
+}
+.disc.black { background: radial-gradient(circle at 30% 30%, #333, #000); }
+.disc.white { background: radial-gradient(circle at 30% 30%, #fff, #ccc); } 
+
+/* פוטר תחתון - כפתורים שקופים */
+.play-footer {
+    padding: 15px;
+}
+
+.play-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 12px 70px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.player-info.black { justify-self: start; }
+.player-info.white { justify-self: end; margin-right: 120px; }
+
+.timer-container {
+    position: absolute;
+    right: 40px;
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+}
+.timer-icon { display: none; }
+.timer-container::before { content: "Time: "; font-size: 0.9rem; opacity: 0.7; }
+
+/* דיסקיות ריאליסטיות יותר */
+.disc {
+    width: 85%; height: 85%;
+    border-radius: 50%;
+    box-shadow: inset -4px -4px 6px rgba(0,0,0,0.4), 4px 4px 8px rgba(0,0,0,0.3);
+}
+.disc.black { background: radial-gradient(circle at 30% 30%, #444, #000); }
+.disc.white { background: radial-gradient(circle at 30% 30%, #fff, #bbb); }
+
+.close-modal-x {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+.player-info.black { 
+    justify-self: end; 
+    margin-right: 150px; /* מזיז את השחור ימינה לכיוון המרכז */
+}
+
+.player-info.white { 
+    justify-self: start; 
+    margin-left: 150px; /* מזיז את הלבן שמאלה לכיוון המרכז */
+}
+
+.play-footer {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    width: 100%; 
+    margin: 0; 
+    padding: 0px 0;
+    border-radius: 0; 
+    position: fixed;
+    bottom: 0;
+
+    padding: 7px 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    position: relative;
+}
+
+.play-controls {
+    display: flex;
+    justify-content: center;
+    gap: 70px; /* רווח גדול בין הכפתורים */
+}
+
+.control-btn {
+    text-decoration: none !important; /* מבטל קו תחתון */
+    border-bottom: none !important;  /* ליתר ביטחון */
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+}
